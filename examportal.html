@@ -145,7 +145,7 @@
   <section id="searchView" class="card narrow">
     <form id="lookup" autocomplete="off">
       <label>Student ID
-        <input id="sid" placeholder="e.g. UFS/001" autocapitalize="characters" required>
+        <input id="sid" placeholder="e.g. UFC/JN/001" autocapitalize="characters" required>
       </label>
       <label>PIN
         <input id="pin" type="password" placeholder="Your result PIN" required>
@@ -268,9 +268,14 @@
 
     const avg = grand / d.subjects.length;
     const passed = avg >= C.PASS_MARK;
+
+    const suf = ["th", "st", "nd", "rd"], v = d.position % 100;
+    const place = d.position + (suf[(v - 20) % 10] || suf[v] || suf[0]);
+
     $("summary").innerHTML = `
       <div class="stat"><small>Total Score</small><strong>${grand}</strong></div>
       <div class="stat"><small>Average</small><strong>${avg.toFixed(1)}%</strong></div>
+      <div class="stat"><small>Position in Class</small><strong>${place} of ${d.class_size}</strong></div>
       <div class="stat"><small>Status</small>
         <strong class="${passed ? "pass" : "fail"}">${passed ? "PASSED" : "FAILED"}</strong></div>
     `;
